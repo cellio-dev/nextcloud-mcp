@@ -184,9 +184,11 @@ export async function reorderCard(
   order: number,
   targetStackId: number
 ): Promise<unknown> {
+  // Deck reads stackId from the URL path, not the body (see nextcloud/deck#7933).
+  const pathStackId = targetStackId !== stackId ? targetStackId : stackId;
   return deckJson(
     client,
-    `boards/${boardId}/stacks/${stackId}/cards/${cardId}/reorder`,
+    `boards/${boardId}/stacks/${pathStackId}/cards/${cardId}/reorder`,
     {
       method: "PUT",
       body: { order, stackId: targetStackId },
